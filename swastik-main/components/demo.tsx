@@ -5,10 +5,20 @@ import { Card } from "@/components/card"
 import { SplineScene } from "@/components/splite"
 import RadialOrbitalTimelineDemo from "@/components/radial-timeline-demo"
 import DatabaseWithRestApi from "@/components/ui/database-with-rest-api"
+import { Footer } from "@/components/ui/footer-section" 
+import { useRouter } from "next/navigation"; // ✅ Import router
+import { SignInPage } from "@/components/ui/sign-in-flow-1"; // adjust path if needed
 
 export default function DemoPage() {
+  const router = useRouter(); // Initialize router
+
+  const handleGetStarted = () => {
+    // Navigate to the SignIn page route
+    router.push('/sign-in'); // ✅ Make sure /sign-in points to your sign-in page file in app/ folder
+  }
+
   return (
-    <div className="w-full min-h-screen bg-[#181B1C] relative overflow-hidden">
+    <div className="w-full min-h-screen bg-[#181B1C] relative overflow-hidden flex flex-col">
       {/* Navbar fixed at top */}
       <div className="absolute top-0 left-0 w-full z-20">
         <Navbar />
@@ -27,7 +37,9 @@ export default function DemoPage() {
           </p>
 
           <div className="mt-8 flex gap-6">
+            {/* ✅ Updated Get Started Button */}
             <button
+              onClick={handleGetStarted}
               className="relative px-8 py-4 rounded-xl text-lg font-semibold text-[#181B1C] 
                          bg-gradient-to-r from-[#A8DADC] to-[#457B9D] 
                          shadow-[0_0_20px_rgba(168,218,220,0.5)] 
@@ -76,7 +88,7 @@ export default function DemoPage() {
               first: "Mind & Body",
               second: "Balance",
             }}
-            lightColor="#00A6F5" // ✅ glowing blue effect
+            lightColor="#00A6F5"
           />
 
           {/* Right Matter Section */}
@@ -98,6 +110,11 @@ export default function DemoPage() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Footer Section */}
+      <div className="mt-auto">
+        <Footer />
       </div>
     </div>
   )
